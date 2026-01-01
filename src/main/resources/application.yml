@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: barberjava
+
+  profiles:
+    active: dev
+
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  structured:
+    format:
+      # Ativa o formato JSON estruturado (nativo do Spring Boot 3.4+)
+      # O padrão 'ecs' (Elastic Common Schema) é o mais recomendado para
+      # ferramentas como ELK Stack (Elasticsearch, Logstash, Kibana) ou Grafana Loki
+      console: ecs
+
+  level:
+    # Em produção, logs de DEBUG/TRACE são desativados para economizar processamento e armazenamento
+    root: WARN
+    # Mantém logs de INFO apenas para o pacote da sua aplicação
+    com.suaempresa.projeto: INFO
+
+  # Configuração opcional para salvar em arquivo além do console
+  file:
+    name: logs/app-prod.log
+

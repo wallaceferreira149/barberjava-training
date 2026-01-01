@@ -1,0 +1,63 @@
+build:
+  version: 0.0.1-SNAPSHOT
+git:
+  commit:
+    id:
+      abbrev: 7
+      time:
+        date: 2026-01-01T16:50:00
+
+logging:
+  pattern:
+    # %clr: Adiciona cores ao console (ex: azul para threads, ciano para loggers)
+    # %-5level: Alinha o nível do log (INFO, ERROR) com 5 caracteres de largura
+    # {faint}: Aplica um tom cinza suave para informações menos críticas
+    # console: "%d{HH:mm:ss.SSS} %clr(%-5level) %clr([%thread]){faint} %clr(%logger{36}){cyan} : %msg%n"
+
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] {faint} %highlight(%-5level) %cyan(%logger{50}) - %msg%n"
+
+  level:
+    # Define o nível global como INFO para evitar poluição visual
+    root: INFO
+    # DEBUG: Exibe as queries SQL enviadas ao banco de dados
+    org.hibernate.SQL: DEBUG
+    # TRACE: Mostra os valores reais dos parâmetros (?) substituindo os placeholders no SQL
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    # Útil para debugar problemas de segurança/filtros do Spring Security
+    org.springframework.security: DEBUG
+
+spring:
+  application:
+    name: barberjava
+
+  config:
+    active:
+      on-profile: dev
+
+  output:
+    ansi:
+      enabled: always
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    defer-datasource-initialization: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+
+  h2:
+    console:
+      enabled: true
+      path: /h2
+
+
