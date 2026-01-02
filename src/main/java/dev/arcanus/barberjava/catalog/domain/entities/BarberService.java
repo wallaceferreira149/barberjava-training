@@ -12,18 +12,28 @@ public class BarberService extends BaseEntity {
     private String name;
     private PriceVO price;
     private String description;
-    private String image;
+    private String image_url;
     private Duration duration;
 
     public BarberService() {
     }
 
-    public BarberService(String name, PriceVO price, String description, String image, Duration duration) {
+    public BarberService(String name, PriceVO price, String description, String image_url, Duration duration) {
         if (name == null || name.isBlank()) throw new BarberIllegalArgumentException("Nome do serviço é obrigatório");
         this.name = name;
         this.price = price;
         this.description = description;
-        this.image = image;
+        this.image_url = image_url;
+        this.duration = duration;
+    }
+
+    public BarberService(Long id, String name, PriceVO price, String description, String image_url, Duration duration) {
+        super(id);
+        if (name == null || name.isBlank()) throw new BarberIllegalArgumentException("Nome do serviço é obrigatório");
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.image_url = image_url;
         this.duration = duration;
     }
 
@@ -51,11 +61,11 @@ public class BarberService extends BaseEntity {
     }
 
     public String getImage() {
-        return image;
+        return image_url;
     }
 
-    public void setImage(String image) {
-        this.image = image;
+    public void setImage(String image_url) {
+        this.image_url = image_url;
     }
 
     public Duration getDuration() {
@@ -70,12 +80,12 @@ public class BarberService extends BaseEntity {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         BarberService that = (BarberService) o;
-        return Objects.equals(name, that.name) && Objects.equals(price, that.price) && Objects.equals(description, that.description) && Objects.equals(image, that.image) && Objects.equals(duration, that.duration);
+        return Objects.equals(name, that.name) && Objects.equals(price, that.price) && Objects.equals(description, that.description) && Objects.equals(image_url, that.image_url) && Objects.equals(duration, that.duration);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, price, description, image, duration);
+        return Objects.hash(name, price, description, image_url, duration);
     }
 
     @Override
@@ -84,7 +94,7 @@ public class BarberService extends BaseEntity {
                 "name='" + name + '\'' +
                 ", price=" + price +
                 ", description='" + description + '\'' +
-                ", image='" + image + '\'' +
+                ", image_url='" + image_url + '\'' +
                 ", duration=" + duration +
                 '}';
     }

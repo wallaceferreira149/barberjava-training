@@ -1,0 +1,60 @@
+package dev.arcanus.barberjava.catalog.infra.mappers;
+
+import java.math.BigDecimal;
+import java.time.Duration;
+
+import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
+import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
+import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
+import org.springframework.stereotype.Component;
+
+@Component
+public class BarberServiceMapper {
+
+    public BarberService toDomain(BarberServiceModel model) {
+        if (model == null) return null;
+
+        // 1. Tratamento seguro da Duração
+        Duration duration = model.getDuration() != null
+                ? Duration.ofMinutes(model.getDuration())
+                : null;
+
+        // 2. Tratamento seguro do Preço (Objeto de Valor)
+        // Se o preço for nulo no banco, podemos passar null ou um valor padrão para o VO
+        PriceVO priceVO = model.getPrice() != null
+                ? new PriceVO(model.getPrice())
+                : null;
+
+        // 3. Criação da Entidade de Domínio
+        // O domínio deve ser capaz de lidar com ID nulo (se for uma entidade nova vinda da infra)
+        return new BarberService(
+                model.getId(),
+                model.getName(),
+                priceVO,
+                model.getDescription(),
+                model.getImage_url(), // Verifique se o getter não deveria ser getImageUrl()
+                duration
+        );
+    }
+
+    public BarberServiceModel toModel(BarberService entity) {
+        if (entity == null) return null;
+
+        // Converte os VOs e tipos de tempo
+        Long durationMinutes = entity.getDuration() != null ? entity.getDuration().toMinutes() : null;
+        BigDecimal priceValue = entity.getPrice() != null ? entity.getPrice().value() : null;
+
+        // Se entity.getId() for null, o model terá ID null -> JPA fará INSERT
+        // Se entity.getId() tiver valor, o model terá ID -> JPA fará UPDATE
+        return new BarberServiceModel(
+                entity.getId(),
+                entity.getName(),
+                priceValue,
+                entity.getDescription(),
+                entity.getImage(),
+                durationMinutes
+        );
+    }
+
+}
+

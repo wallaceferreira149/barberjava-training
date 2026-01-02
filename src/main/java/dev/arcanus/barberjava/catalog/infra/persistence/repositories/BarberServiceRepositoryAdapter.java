@@ -1,0 +1,42 @@
+package dev.arcanus.barberjava.catalog.infra.persistence.repositories;
+
+import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
+import dev.arcanus.barberjava.catalog.domain.respositories.BarberServiceRepository;
+import dev.arcanus.barberjava.catalog.infra.mappers.BarberServiceMapper;
+import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class BarberServiceRepositoryAdapter implements BarberServiceRepository {
+
+    private final BarberServiceJpaRepository jpaRepository;
+    private final BarberServiceMapper mapper;
+
+    public BarberServiceRepositoryAdapter(BarberServiceJpaRepository jpaRepository, BarberServiceMapper mapper) {
+        this.jpaRepository = jpaRepository;
+        this.mapper = mapper;
+    }
+
+
+    @Override
+    public BarberService save(BarberService service) {
+        BarberServiceModel model = jpaRepository.save(mapper.toModel(service));
+        return mapper.toDomain(model);
+    }
+
+    @Override
+    public List<BarberService> findAll() {
+        return jpaRepository
+                .findAll()
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public void delete(Long serviceId) {
+        jpaRepository.deleteById(serviceId);
+    }
+}

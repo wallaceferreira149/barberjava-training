@@ -15,6 +15,12 @@ public abstract class BaseModel implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    protected BaseModel() {}
+
+    public BaseModel(Long id) {
+        this.id = id;
+    }
+
     public Long getId() {
         return id;
     }

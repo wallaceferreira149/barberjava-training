@@ -7,6 +7,12 @@ public abstract class BaseEntity implements Serializable {
 
     private Long id;
 
+    protected BaseEntity() {}
+
+    public BaseEntity(Long id) {
+        this.id = id;
+    }
+
     public Long getId() {
         return this.id;
     }
