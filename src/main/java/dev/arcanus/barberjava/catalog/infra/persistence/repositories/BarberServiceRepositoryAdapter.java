@@ -22,8 +22,8 @@ public class BarberServiceRepositoryAdapter implements BarberServiceRepository {
 
     @Override
     public BarberService save(BarberService service) {
-        BarberServiceModel model = jpaRepository.save(mapper.toModel(service));
-        return mapper.toDomain(model);
+        BarberServiceModel model = jpaRepository.save(mapper.entityToModel(service));
+        return mapper.modeltoEntity(model);
     }
 
     @Override
@@ -31,7 +31,7 @@ public class BarberServiceRepositoryAdapter implements BarberServiceRepository {
         return jpaRepository
                 .findAll()
                 .stream()
-                .map(mapper::toDomain)
+                .map(mapper::modeltoEntity)
                 .toList();
     }
 

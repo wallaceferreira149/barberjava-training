@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class BarberServiceMapper {
 
-    public BarberService toDomain(BarberServiceModel model) {
+    public BarberService modeltoEntity(BarberServiceModel model) {
         if (model == null) return null;
 
         // 1. Tratamento seguro da Duração
@@ -37,7 +37,7 @@ public class BarberServiceMapper {
         );
     }
 
-    public BarberServiceModel toModel(BarberService entity) {
+    public BarberServiceModel entityToModel(BarberService entity) {
         if (entity == null) return null;
 
         // Converte os VOs e tipos de tempo
