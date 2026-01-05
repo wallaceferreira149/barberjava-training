@@ -1,6 +1,7 @@
 package dev.arcanus.barberjava.catalog.infra.persistence.model;
 
 
+import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.shared.infra.models.BaseModel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,7 +17,7 @@ public class BarberServiceModel extends BaseModel {
     @Column(nullable = false)
     private String name;
 
-    @Column(precision = 5, scale = 2)
+    @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal price;
 
     @Column(length = 1400)
@@ -44,6 +45,12 @@ public class BarberServiceModel extends BaseModel {
         this.description = description;
         this.image_url = image_url;
         this.duration = duration;
+    }
+
+    public BarberService toDomain() {
+        return new BarberService(
+
+        );
     }
 
     public String getName() {

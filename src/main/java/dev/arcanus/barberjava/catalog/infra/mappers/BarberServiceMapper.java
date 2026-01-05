@@ -3,8 +3,11 @@ package dev.arcanus.barberjava.catalog.infra.mappers;
 import java.math.BigDecimal;
 import java.time.Duration;
 
+import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
+import dev.arcanus.barberjava.catalog.infra.api.dtos.BarberServiceResponseDto;
+import dev.arcanus.barberjava.catalog.infra.api.dtos.CreateBarberServiceDto;
 import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
 import org.springframework.stereotype.Component;
 
@@ -42,7 +45,9 @@ public class BarberServiceMapper {
 
         // Converte os VOs e tipos de tempo
         Long durationMinutes = entity.getDuration() != null ? entity.getDuration().toMinutes() : null;
-        BigDecimal priceValue = entity.getPrice() != null ? entity.getPrice().value() : null;
+        BigDecimal priceValue = entity.getPrice().value() != null ? entity.getPrice().value() : null;
+
+        System.out.println("########"+priceValue);
 
         // Se entity.getId() for null, o model terá ID null -> JPA fará INSERT
         // Se entity.getId() tiver valor, o model terá ID -> JPA fará UPDATE
@@ -53,6 +58,46 @@ public class BarberServiceMapper {
                 entity.getDescription(),
                 entity.getImage(),
                 durationMinutes
+        );
+    }
+
+    public CreateBarberServiceInput dtoToCommand(CreateBarberServiceDto dto) {
+        return new CreateBarberServiceInput(
+                dto.name(),
+                dto.price(),
+                dto.description(),
+                dto.image_url(),
+                dto.durationInMinutes()
+        );
+    }
+
+    public BarberServiceResponseDto entityToResponse(BarberService entity) {
+        if (entity == null) return null;
+
+        // Converte os VOs e tipos de tempo
+        Long durationMinutes = entity.getDuration() != null ? entity.getDuration().toMinutes() : null;
+        BigDecimal priceValue = entity.getPrice().value() != null ? entity.getPrice().value() : null;
+
+        return new BarberServiceResponseDto(
+                entity.getId(),
+                entity.getName(),
+                priceValue,
+                entity.getDescription(),
+                entity.getImage(),
+                durationMinutes
+        );
+    }
+
+    public BarberService createCommandToEntity(CreateBarberServiceInput input) {
+        if (input == null) return null;
+        PriceVO price = input.price() != null ? new PriceVO(input.price()) : null;
+        Duration duration = input.durationInMinutes() != null ? Duration.ofMinutes(input.durationInMinutes()) : null;
+        return new BarberService(
+                input.name(),
+                price,
+                input.description(),
+                input.image_url(),
+                duration
         );
     }
 

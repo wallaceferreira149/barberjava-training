@@ -1,8 +1,10 @@
 package dev.arcanus.barberjava.catalog.application.usecases;
 
-import dev.arcanus.barberjava.catalog.application.mappers.BarberServiceMapper;
+import dev.arcanus.barberjava.catalog.application.mappers.BarberServiceMapperApp;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
+import dev.arcanus.barberjava.catalog.infra.mappers.BarberServiceMapper;
+import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
 import dev.arcanus.barberjava.catalog.infra.persistence.repositories.BarberServiceRepositoryAdapter;
 import dev.arcanus.barberjava.shared.application.config.annotations.UseCase;
 import jakarta.transaction.Transactional;
@@ -20,6 +22,6 @@ public class CreateBarberServiceUseCase {
 
     @Transactional
     public BarberService execute(CreateBarberServiceInput input) {
-        return repository.save(input.toDomain());
+        return repository.save(mapper.createCommandToEntity(input));
     }
 }

@@ -1,11 +1,9 @@
 package dev.arcanus.barberjava.catalog.application.usecases;
 
-import dev.arcanus.barberjava.catalog.application.mappers.BarberServiceMapper;
+import dev.arcanus.barberjava.catalog.application.mappers.BarberServiceMapperApp;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
-import dev.arcanus.barberjava.catalog.domain.respositories.BarberServiceRepository;
 import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
 import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
-import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
 import dev.arcanus.barberjava.catalog.infra.persistence.repositories.BarberServiceRepositoryAdapter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -28,7 +26,7 @@ class CreateBarberServiceUseCaseTest {
     private BarberServiceRepositoryAdapter repository;
 
     @Mock
-    private BarberServiceMapper applicationMapper;
+    private BarberServiceMapperApp applicationMapper;
 
     @InjectMocks
     private CreateBarberServiceUseCase usecase;

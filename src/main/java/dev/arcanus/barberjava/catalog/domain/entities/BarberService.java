@@ -21,7 +21,7 @@ public class BarberService extends BaseEntity {
     public BarberService(String name, PriceVO price, String description, String image_url, Duration duration) {
         if (name == null || name.isBlank()) throw new BarberIllegalArgumentException("Nome do serviço é obrigatório");
         this.name = name;
-        this.price = price;
+        this.price = (price != null) ? price : PriceVO.ZERO;
         this.description = description;
         this.image_url = image_url;
         this.duration = duration;
@@ -31,7 +31,7 @@ public class BarberService extends BaseEntity {
         super(id);
         if (name == null || name.isBlank()) throw new BarberIllegalArgumentException("Nome do serviço é obrigatório");
         this.name = name;
-        this.price = price;
+        this.price = (price != null) ? price : PriceVO.ZERO;
         this.description = description;
         this.image_url = image_url;
         this.duration = duration;
@@ -45,11 +45,11 @@ public class BarberService extends BaseEntity {
     }
 
     public PriceVO getPrice() {
-        return price;
+        return this.price;
     }
 
     public void setPrice(PriceVO price) {
-        this.price = price;
+        this.price = (price != null) ? price : PriceVO.ZERO;;
     }
 
     public String getDescription() {
