@@ -4,6 +4,7 @@ import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
 import dev.arcanus.barberjava.shared.domain.entities.BaseEntity;
 import dev.arcanus.barberjava.shared.domain.exceptions.BarberIllegalArgumentException;
 
+import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.Objects;
 
@@ -20,6 +21,7 @@ public class BarberService extends BaseEntity {
 
     public BarberService(String name, PriceVO price, String description, String image_url, Duration duration) {
         if (name == null || name.isBlank()) throw new BarberIllegalArgumentException("Nome do serviço é obrigatório");
+        if (duration.toMinutes() < 5) throw new BarberIllegalArgumentException("A duração mínima do serviço é de 5 minutos");
         this.name = name;
         this.price = (price != null) ? price : PriceVO.ZERO;
         this.description = description;
@@ -30,11 +32,38 @@ public class BarberService extends BaseEntity {
     public BarberService(Long id, String name, PriceVO price, String description, String image_url, Duration duration) {
         super(id);
         if (name == null || name.isBlank()) throw new BarberIllegalArgumentException("Nome do serviço é obrigatório");
+        if (duration.toMinutes() < 5) throw new BarberIllegalArgumentException("A duração mínima do serviço é de 5 minutos");
         this.name = name;
         this.price = (price != null) ? price : PriceVO.ZERO;
         this.description = description;
         this.image_url = image_url;
         this.duration = duration;
+    }
+
+    public BarberService update(String name, BigDecimal price, String description, String imageUrl, Long duration) {
+        // 1. Validação de Nome (Regra: Nome nunca pode ser vazio na atualização)
+        if (name != null && !name.isBlank()) {
+            this.name = name;
+        }
+
+        // 2. Validação de Preço (Regra: Preço nunca pode ser negativo ou zero)
+        this.price = new PriceVO(price);
+
+        // 3. Validação de Duração (Regra: Mínimo de 5 minutos para qualquer serviço)
+        if (duration != null) {
+            Duration durationType = Duration.ofMinutes(duration);
+
+            if (durationType.toMinutes() < 5) {
+                throw new BarberIllegalArgumentException("A duração mínima do serviço é de 5 minutos");
+            }
+            this.duration = durationType;
+        }
+
+        // 4. Campos Opcionais (Podem ser nulos ou vazios se o negócio permitir)
+        this.description = description;
+        this.image_url = imageUrl;
+
+        return this;
     }
 
     public String getName() {

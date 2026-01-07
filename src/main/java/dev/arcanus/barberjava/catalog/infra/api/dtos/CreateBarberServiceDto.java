@@ -16,6 +16,8 @@ public record CreateBarberServiceDto(
         String description,
         @URL(message = "A URL deve ser válida")
         String image_url,
+        @Positive
+        @Min(value = 5, message = "A duração mínima é de 5 minutos")
         Long durationInMinutes
 ) {
 }

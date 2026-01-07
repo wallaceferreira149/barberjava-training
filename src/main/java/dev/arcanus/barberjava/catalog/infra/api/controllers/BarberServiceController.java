@@ -1,20 +1,22 @@
 package dev.arcanus.barberjava.catalog.infra.api.controllers;
 
 import dev.arcanus.barberjava.catalog.application.usecases.CreateBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.ListAllBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.UpdateBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.BarberServiceResponseDto;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.CreateBarberServiceDto;
+import dev.arcanus.barberjava.catalog.infra.api.dtos.UpdateBarberServiceDto;
 import dev.arcanus.barberjava.catalog.infra.mappers.BarberServiceMapper;
 import dev.arcanus.barberjava.shared.infra.models.http.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.w3c.dom.stylesheets.LinkStyle;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v${api.version}/services")
@@ -22,20 +24,26 @@ public class BarberServiceController {
 
     private final BarberServiceMapper serviceMapper;
     private final CreateBarberServiceUseCase createUseCase;
+    private final ListAllBarberServiceUseCase listAllUseCase;
+    private final UpdateBarberServiceUseCase updateUseCase;
 
     public BarberServiceController(
             BarberServiceMapper serviceMapper,
-            CreateBarberServiceUseCase createUseCase
+            CreateBarberServiceUseCase createUseCase,
+            ListAllBarberServiceUseCase listAllUseCase,
+            UpdateBarberServiceUseCase updateUseCase
     ) {
         this.serviceMapper = serviceMapper;
         this.createUseCase = createUseCase;
+        this.listAllUseCase = listAllUseCase;
+        this.updateUseCase = updateUseCase;
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<BarberServiceResponseDto>> create(
+    public ResponseEntity<BarberServiceResponseDto> create(
             @RequestBody @Valid CreateBarberServiceDto createServiceDto) {
 
-        BarberService serviceCreated = createUseCase.execute(serviceMapper.dtoToCommand(createServiceDto));
+        BarberService serviceCreated = createUseCase.execute(serviceMapper.dtoToCreateCommand(createServiceDto));
 
         URI uri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -43,16 +51,32 @@ public class BarberServiceController {
                 .buildAndExpand(serviceCreated.getId())
                 .toUri();
 
-        BarberServiceResponseDto data = serviceMapper.entityToResponse(serviceCreated);
-
         return ResponseEntity
                 .created(uri)
-                .body(ApiResponse
-                        .success(
-                                "Serviço criado com sucesso",
-                                data,
-                                uri
-                        ));
+                .body(serviceMapper.entityToResponse(serviceCreated));
 
     }
+
+    @GetMapping
+    public ResponseEntity<List<BarberServiceResponseDto>> listAll() {
+        List<BarberService> services = listAllUseCase.execute();
+        List<BarberServiceResponseDto> listServicesResponseDto = services.stream()
+                .map(serviceMapper::entityToResponse)
+                .toList();
+        return ResponseEntity.ok(listServicesResponseDto);
+    }
+
+    @PutMapping("/{id}")
+            public ResponseEntity<BarberServiceResponseDto> update(
+            @PathVariable Long id,
+            @RequestBody @Valid UpdateBarberServiceDto updateServiceDto) {
+
+        BarberService serviceUpdated = updateUseCase.execute(
+                serviceMapper.dtoToUpdateCommand(updateServiceDto),
+                id
+        );
+
+        return ResponseEntity.ok(serviceMapper.entityToResponse(serviceUpdated));
+    }
+
 }

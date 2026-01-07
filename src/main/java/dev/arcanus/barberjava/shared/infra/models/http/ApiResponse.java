@@ -1,5 +1,7 @@
 package dev.arcanus.barberjava.shared.infra.models.http;
 
+import org.springframework.http.ProblemDetail;
+
 public record ApiResponse<T>(
         String status,
         String message,
@@ -10,11 +12,8 @@ public record ApiResponse<T>(
         return new ApiResponse<>("success", message, data, metadata);
     }
 
-    public static <T> ApiResponse<T> error(String message) {
-        return new ApiResponse<>("error", message, null, null);
-    }
 
-    public static <T> ApiResponse<T> error(String message, Object metadata) {
-        return new ApiResponse<>("error", message, null, metadata);
+    public static <T> ApiResponse<ProblemDetail> error(String message, ProblemDetail data, Object metadata) {
+        return new ApiResponse<>("error", message, data, metadata);
     }
 }

@@ -10,4 +10,6 @@ public interface BarberServiceRepository {
     BarberService save(BarberService service);
     List<BarberService> findAll();
     void delete(Long serviceId);
+    Boolean isExist(Long serviceId);
+    Optional<BarberService> findById(Long serviceId);
 }

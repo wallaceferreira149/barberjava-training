@@ -3,11 +3,13 @@ package dev.arcanus.barberjava.catalog.infra.mappers;
 import java.math.BigDecimal;
 import java.time.Duration;
 
+import dev.arcanus.barberjava.catalog.application.commands.BarberServiceUpdateInput;
 import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.BarberServiceResponseDto;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.CreateBarberServiceDto;
+import dev.arcanus.barberjava.catalog.infra.api.dtos.UpdateBarberServiceDto;
 import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
 import org.springframework.stereotype.Component;
 
@@ -61,7 +63,7 @@ public class BarberServiceMapper {
         );
     }
 
-    public CreateBarberServiceInput dtoToCommand(CreateBarberServiceDto dto) {
+    public CreateBarberServiceInput dtoToCreateCommand(CreateBarberServiceDto dto) {
         return new CreateBarberServiceInput(
                 dto.name(),
                 dto.price(),
@@ -70,6 +72,18 @@ public class BarberServiceMapper {
                 dto.durationInMinutes()
         );
     }
+
+    public BarberServiceUpdateInput dtoToUpdateCommand(UpdateBarberServiceDto dto) {
+        return new BarberServiceUpdateInput(
+                dto.id(),
+                dto.name(),
+                dto.price(),
+                dto.description(),
+                dto.image_url(),
+                dto.durationInMinutes()
+        );
+    }
+
 
     public BarberServiceResponseDto entityToResponse(BarberService entity) {
         if (entity == null) return null;
@@ -96,7 +110,7 @@ public class BarberServiceMapper {
                 input.name(),
                 price,
                 input.description(),
-                input.image_url(),
+                input.imageUrl(),
                 duration
         );
     }

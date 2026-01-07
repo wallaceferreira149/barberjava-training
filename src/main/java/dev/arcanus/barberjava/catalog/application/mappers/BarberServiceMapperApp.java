@@ -18,7 +18,7 @@ public class BarberServiceMapperApp {
           input.name(),
           null,
           input.description(),
-          input.image_url(),
+          input.imageUrl(),
           duration
         );
     }

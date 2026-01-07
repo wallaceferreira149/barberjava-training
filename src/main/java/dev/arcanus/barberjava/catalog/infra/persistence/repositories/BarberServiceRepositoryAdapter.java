@@ -7,6 +7,7 @@ import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class BarberServiceRepositoryAdapter implements BarberServiceRepository {
@@ -38,5 +39,16 @@ public class BarberServiceRepositoryAdapter implements BarberServiceRepository {
     @Override
     public void delete(Long serviceId) {
         jpaRepository.deleteById(serviceId);
+    }
+
+    @Override
+    public Boolean isExist(Long serviceId) {
+        return jpaRepository.existsById(serviceId);
+    }
+
+    @Override
+    public Optional<BarberService> findById(Long serviceId) {
+        return jpaRepository.findById(serviceId)
+                .map(mapper::modeltoEntity);
     }
 }
