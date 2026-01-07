@@ -3,6 +3,7 @@ package dev.arcanus.barberjava.catalog.infra.api.controllers;
 import dev.arcanus.barberjava.catalog.application.commands.BarberServiceUpdateInput;
 import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
 import dev.arcanus.barberjava.catalog.application.usecases.CreateBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.DeleteBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.application.usecases.ListAllBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.application.usecases.UpdateBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
@@ -25,7 +26,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -48,6 +49,9 @@ class BarberServiceControllerTest {
 
     @MockitoBean
     private UpdateBarberServiceUseCase updateServiceUseCase;
+
+    @MockitoBean
+    private DeleteBarberServiceUseCase deleteUseCase;
 
     @Test
     @DisplayName("Deve criar um serviço da barbearia com sucesso")
@@ -229,5 +233,35 @@ class BarberServiceControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.title").value("Recurso não encontrado"))
                 .andExpect(jsonPath("$.detail").value("Serviço de barbearia não encontrado"));
+    }
+
+    @Test
+    @DisplayName("Deve deletar um serviço da barbearia com sucesso")
+    void shouldDeleteBarberServiceSuccessfully() throws Exception {
+
+        // Cenário
+        Long clientId = 1L;
+
+        // Configuramos o mock para não fazer nada (comportamento padrão de void)
+        doNothing().when(deleteUseCase).execute(clientId);
+
+        // Execução e Verificação
+        mockMvc.perform(delete("/api/v1/services/{id}", clientId))
+                .andExpect(status().isNoContent());
+
+        // Verificamos se o use case foi realmente chamado uma vez
+        verify(deleteUseCase).execute(clientId);
+    }
+
+    @Test
+    @DisplayName("Deve retornar erro ao deletar serviço com ID inexistente")
+    void shouldReturnErrorWhenDeletingNonExistentService() throws Exception {
+        Long nonExistentServiceId = 999L;
+        doThrow(new BarberNotFoundException("Serviço não econtrado"))
+                .when(deleteUseCase).execute(nonExistentServiceId);
+        mockMvc.perform(delete("/api/v1/services/{id}", nonExistentServiceId))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.title").value("Recurso não encontrado"))
+                .andExpect(jsonPath("$.detail").value("Serviço não econtrado"));
     }
 }

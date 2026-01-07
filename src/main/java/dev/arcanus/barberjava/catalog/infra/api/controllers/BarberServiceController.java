@@ -1,6 +1,7 @@
 package dev.arcanus.barberjava.catalog.infra.api.controllers;
 
 import dev.arcanus.barberjava.catalog.application.usecases.CreateBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.DeleteBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.application.usecases.ListAllBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.application.usecases.UpdateBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
@@ -26,17 +27,20 @@ public class BarberServiceController {
     private final CreateBarberServiceUseCase createUseCase;
     private final ListAllBarberServiceUseCase listAllUseCase;
     private final UpdateBarberServiceUseCase updateUseCase;
+    private final DeleteBarberServiceUseCase deleteUseCase;
 
     public BarberServiceController(
             BarberServiceMapper serviceMapper,
             CreateBarberServiceUseCase createUseCase,
             ListAllBarberServiceUseCase listAllUseCase,
-            UpdateBarberServiceUseCase updateUseCase
+            UpdateBarberServiceUseCase updateUseCase,
+            DeleteBarberServiceUseCase deleteUseCase
     ) {
         this.serviceMapper = serviceMapper;
         this.createUseCase = createUseCase;
         this.listAllUseCase = listAllUseCase;
         this.updateUseCase = updateUseCase;
+        this.deleteUseCase = deleteUseCase;
     }
 
     @PostMapping
@@ -78,5 +82,12 @@ public class BarberServiceController {
 
         return ResponseEntity.ok(serviceMapper.entityToResponse(serviceUpdated));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity delete(@PathVariable Long id) {
+        deleteUseCase.execute(id);
+        return ResponseEntity.noContent().build();
+    }
+    
 
 }
