@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.Objects;
 
-public class BarberService extends BaseEntity {
+public class    BarberService extends BaseEntity {
 
     private String name;
     private PriceVO price;

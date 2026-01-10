@@ -3,9 +3,7 @@ package dev.arcanus.barberjava.catalog.infra.persistence.model;
 
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.shared.infra.models.BaseModel;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
@@ -28,6 +26,10 @@ public class BarberServiceModel extends BaseModel {
 
     private Long duration;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "barber_id")
+    private BarberModel barber;
+
     protected BarberServiceModel() {}
 
     public BarberServiceModel(String name, BigDecimal price, String description, String image_url, Long duration) {
@@ -45,12 +47,6 @@ public class BarberServiceModel extends BaseModel {
         this.description = description;
         this.image_url = image_url;
         this.duration = duration;
-    }
-
-    public BarberService toDomain() {
-        return new BarberService(
-
-        );
     }
 
     public String getName() {
@@ -92,4 +88,8 @@ public class BarberServiceModel extends BaseModel {
     public void setDuration(Long duration) {
         this.duration = duration;
     }
+
+    public BarberModel getBarber() { return barber; }
+
+    public void setBarber(BarberModel barber) { this.barber = barber; }
 }
