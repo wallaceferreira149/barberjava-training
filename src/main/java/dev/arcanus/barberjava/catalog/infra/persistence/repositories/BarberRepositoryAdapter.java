@@ -24,31 +24,38 @@ public class BarberRepositoryAdapter implements BarberRepository {
     @Override
     public Barber save(Barber barber) {
         BarberModel model = mapper.entityToModel(barber);
-        return mapper.jpaRespository.save();
+
+        return mapper.modelToEntity(jpaRespository.save(model));
     }
 
     @Override
     public List<Barber> findAll() {
-        return List.of();
+        return jpaRespository
+                .findAll()
+                .stream()
+                .map(barber -> mapper.modelToEntity(barber))
+                .toList();
     }
 
     @Override
     public Optional<Barber> findById(Long barberId) {
-        return Optional.empty();
+        return jpaRespository.findById(barberId)
+                .map(mapper::modelToEntity);
     }
 
     @Override
     public Optional<Barber> findByName(String name) {
-        return Optional.empty();
+        return jpaRespository.findByName(name)
+                .map(mapper::modelToEntity);
     }
 
     @Override
     public boolean existsById(Long barberId) {
-        return false;
+        return jpaRespository.existsById(barberId);
     }
 
     @Override
     public void deleteById(Long barberId) {
-
+        jpaRespository.deleteById(barberId);
     }
 }

@@ -26,7 +26,7 @@ public class BarberModel extends BaseModel {
     @OneToMany(mappedBy = "barber", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<BarberServiceModel> services = new ArrayList<>();
 
-    protected BarberModel(){}
+    public BarberModel(){}
 
 
     // Construtor para Novos Registros (sem ID)

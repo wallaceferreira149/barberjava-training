@@ -1,5 +1,6 @@
 package dev.arcanus.barberjava.catalog.application.usecases;
 
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.DeleteBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.infra.persistence.repositories.BarberServiceRepositoryAdapter;
 import dev.arcanus.barberjava.shared.domain.exceptions.BarberNotFoundException;
 import org.junit.jupiter.api.DisplayName;

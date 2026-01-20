@@ -1,5 +1,6 @@
 package dev.arcanus.barberjava.catalog.application.usecases;
 
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.ListAllBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
 import dev.arcanus.barberjava.catalog.infra.persistence.repositories.BarberServiceRepositoryAdapter;

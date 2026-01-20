@@ -1,10 +1,7 @@
-package dev.arcanus.barberjava.catalog.application.usecases;
+package dev.arcanus.barberjava.catalog.application.usecases.barberservice;
 
-import dev.arcanus.barberjava.catalog.application.mappers.BarberServiceMapperApp;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
-import dev.arcanus.barberjava.catalog.infra.mappers.BarberServiceMapper;
-import dev.arcanus.barberjava.catalog.infra.persistence.model.BarberServiceModel;
 import dev.arcanus.barberjava.catalog.infra.persistence.repositories.BarberServiceRepositoryAdapter;
 import dev.arcanus.barberjava.shared.application.config.annotations.UseCase;
 import org.springframework.transaction.annotation.Transactional;

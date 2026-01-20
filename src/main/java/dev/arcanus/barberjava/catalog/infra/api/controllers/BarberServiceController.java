@@ -1,20 +1,18 @@
 package dev.arcanus.barberjava.catalog.infra.api.controllers;
 
-import dev.arcanus.barberjava.catalog.application.usecases.CreateBarberServiceUseCase;
-import dev.arcanus.barberjava.catalog.application.usecases.DeleteBarberServiceUseCase;
-import dev.arcanus.barberjava.catalog.application.usecases.ListAllBarberServiceUseCase;
-import dev.arcanus.barberjava.catalog.application.usecases.UpdateBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.CreateBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.DeleteBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.ListAllBarberServiceUseCase;
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.UpdateBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.BarberServiceResponseDto;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.CreateBarberServiceDto;
 import dev.arcanus.barberjava.catalog.infra.api.dtos.UpdateBarberServiceDto;
 import dev.arcanus.barberjava.catalog.infra.mappers.BarberServiceMapper;
-import dev.arcanus.barberjava.shared.infra.models.http.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import org.w3c.dom.stylesheets.LinkStyle;
 
 import java.net.URI;
 import java.util.List;

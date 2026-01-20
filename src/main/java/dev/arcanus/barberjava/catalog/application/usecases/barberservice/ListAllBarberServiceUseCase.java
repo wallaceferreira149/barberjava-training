@@ -1,4 +1,4 @@
-package dev.arcanus.barberjava.catalog.application.usecases;
+package dev.arcanus.barberjava.catalog.application.usecases.barberservice;
 
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.infra.persistence.repositories.BarberServiceRepositoryAdapter;

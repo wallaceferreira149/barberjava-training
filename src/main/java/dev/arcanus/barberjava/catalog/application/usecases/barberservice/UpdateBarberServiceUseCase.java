@@ -1,4 +1,4 @@
-package dev.arcanus.barberjava.catalog.application.usecases;
+package dev.arcanus.barberjava.catalog.application.usecases.barberservice;
 
 import dev.arcanus.barberjava.catalog.application.commands.BarberServiceUpdateInput;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;

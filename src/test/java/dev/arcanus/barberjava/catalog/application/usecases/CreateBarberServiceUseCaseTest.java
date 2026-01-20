@@ -1,6 +1,7 @@
 package dev.arcanus.barberjava.catalog.application.usecases;
 
 import dev.arcanus.barberjava.catalog.application.mappers.BarberServiceMapperApp;
+import dev.arcanus.barberjava.catalog.application.usecases.barberservice.CreateBarberServiceUseCase;
 import dev.arcanus.barberjava.catalog.domain.entities.BarberService;
 import dev.arcanus.barberjava.catalog.application.commands.CreateBarberServiceInput;
 import dev.arcanus.barberjava.catalog.domain.value_objects.PriceVO;
